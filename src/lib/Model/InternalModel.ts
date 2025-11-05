@@ -54,6 +54,7 @@ export interface PointerLocation extends Location {
 }
 
 export interface GridRendererProps {
+    readonly className?: string;
     eventHandlers: EventHandlers;
 }
 

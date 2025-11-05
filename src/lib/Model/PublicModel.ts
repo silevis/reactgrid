@@ -33,6 +33,8 @@ export type SelectionMode =
  * @see https://reactgrid.com/docs/3.1/7-api/0-interfaces/1-reactgrid-props/
  */
 export interface ReactGridProps {
+    /** CSS class name for the grid container */
+    readonly className?: string;
     /** Array of `Column`s */
     readonly columns: Column[];
     /** Array of `Row`s */
