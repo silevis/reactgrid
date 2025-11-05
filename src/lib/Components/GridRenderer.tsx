@@ -5,16 +5,18 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { useReactGridState } from './StateProvider';
 import { isBrowserFirefox } from '../Functions/firefox';
 
-export const GridRenderer: React.FC<GridRendererProps> = ({ eventHandlers, children }) => {
+export const GridRenderer: React.FC<GridRendererProps> = ({ eventHandlers, children, className }) => {
     const { cellMatrix, props } = useReactGridState();
     const sharedStyles = {
         width: props?.enableFullWidthHeader ? '100%' : cellMatrix.width,
         height: cellMatrix.height,
     };
+    const classNameJoined = ['reactgrid', className].filter(Boolean).join(' ');
+    
     return (
         <ErrorBoundary>
             <div
-                className="reactgrid"
+                className={classNameJoined}
                 style={{
                     position: 'relative',
                     paddingRight: isBrowserFirefox() ? "10px" : "",

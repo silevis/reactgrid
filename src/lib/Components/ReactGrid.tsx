@@ -109,7 +109,7 @@ export class ReactGrid extends React.Component<ReactGridProps, State> {
   }
 
   render(): React.ReactNode {
-    const { state, eventHandlers } = this;
+    const { state, eventHandlers, props } = this;
 
     if (state.legacyBrowserMode) {
       return (
@@ -121,7 +121,7 @@ export class ReactGrid extends React.Component<ReactGridProps, State> {
 
     return (
       <StateProvider state={state}>
-        <GridRenderer eventHandlers={eventHandlers}>
+        <GridRenderer className={props.className} eventHandlers={eventHandlers}>
           <PanesRenderer cellRenderer={CellRenderer} />
 
           <Line />
