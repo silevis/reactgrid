@@ -39,8 +39,8 @@ export function handlePaste(event: ClipboardEvent, state: State): State {
     } else {
       pastedRows = event.clipboardData
         .getData("text/plain")
-        .replace(/(\r\n)$/, '')
-        .split("\n")
+        .replace(/\r\n$/, '')
+        .split(/\r?\n/)
         .map((line: string) => line.split("\t").map((t) => {
           const parsedDate = parseExcelDate(t);
           return parsedDate ? { type: "date", text: t, value: parsedDate.getTime() } : { type: "text", text: t, value: parseLocaleNumber(t) };
@@ -50,16 +50,22 @@ export function handlePaste(event: ClipboardEvent, state: State): State {
     return { ...pasteData(state, pastedRows) };
   }
   
-  function parseExcelDate(excelDate: string): Date | null {
+function parseExcelDate(excelDate: string): Date | null {
+    // Spreadsheets can omit leading zeroes in M/D/YYYY. Match the date editor's local time.
+    if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(excelDate)) {
+        const [month, day, year] = excelDate.split("/").map(Number);
+        const date = new Date(year, month - 1, day);
+        return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
+    }
+
     /*
     Regular expression to match various date formats:
     - YYYY-MM-DD
-    - MM/DD/YYYY
     - DD.MM.YYYY
     - DD-MM-YYYY
     - YYYY.MM.DD
     */
-    const dateRegex = /^\d{4}-\d{2}-\d{2}$|^\d{2}\/\d{2}\/\d{4}$|^\d{2}\.\d{2}\.\d{4}$|^\d{2}-\d{2}-\d{4}$|^\d{4}\.\d{2}\.\d{2}$/;
+    const dateRegex = /^\d{4}-\d{2}-\d{2}$|^\d{2}\.\d{2}\.\d{4}$|^\d{2}-\d{2}-\d{4}$|^\d{4}\.\d{2}\.\d{2}$/;
 
     if (!dateRegex.test(excelDate)) {
         return null;
