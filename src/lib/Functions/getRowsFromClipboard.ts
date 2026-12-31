@@ -1,4 +1,5 @@
 import { Cell, Compatible } from "../Model/PublicModel";
+import { parseClipboardText } from "./parseClipboardText";
 import { parseLocaleNumber } from "./parseLocaleNumber";
 
 async function getCellsFromClipboardPlainText(): Promise<Compatible<Cell>[][]> {
@@ -6,13 +7,7 @@ async function getCellsFromClipboardPlainText(): Promise<Compatible<Cell>[][]> {
     throw new Error("Failed to read textual data from clipboard!");
   });
 
-  return text.split("\n").map((line) =>
-    line.split("\t").map((textValue) => ({
-      type: "text",
-      text: textValue,
-      value: parseLocaleNumber(textValue),
-    }))
-  );
+  return parseClipboardText(text);
 }
 
 async function getDocumentFromHTMLClipboardItem(HTMLItem: ClipboardItem): Promise<Document> {
